@@ -1,0 +1,80 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Cairo", sans-serif;
+  overflow-x: hidden;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+
+  background: url("ChatGPT Image Jun 19, 2026, 11_09_22 PM.png") center/cover
+    no-repeat;
+  position: relative;
+}
+
+/* DARK OVERLAY */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+/* TITLE */
+.hero h1 {
+  color: #d4af37;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-family: "Playfair Display", serif;
+}
+
+/* SUBTITLE */
+.hero h2 {
+  color: #fff;
+  font-size: clamp(1.2rem, 4vw, 2.5rem);
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+.hero p {
+  color: #ddd;
+  font-size: clamp(0.95rem, 3vw, 1.2rem);
+  line-height: 1.8;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+/* BUTTON */
+.btn {
+  display: inline-block;
+  background: #d4af37;
+  color: #000;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #000;
+}

@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>LAZERISTA</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Cairo", sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0b0b0b;
+        color: #fff;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        z-index: 1000;
+      }
+
+      .logo {
+        color: #d4af37;
+        font-weight: bold;
+        letter-spacing: 3px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #d4af37;
+      }
+
+      .menu {
+        display: none;
+        font-size: 26px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      /* improved dropdown */
+      .nav-links {
+        display: flex;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        position: relative;
+        padding: 6px 0;
+      }
+
+      /* underline animation */
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -3px;
+        width: 0%;
+        height: 2px;
+        background: #d4af37;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      /* MOBILE MENU */
+      @media (max-width: 768px) {
+        .menu {
+          display: block;
+          color: #fff;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 65px;
+          right: 15px;
+          background: rgba(20, 20, 20, 0.95);
+          backdrop-filter: blur(10px);
+          flex-direction: column;
+          width: 220px;
+          padding: 15px;
+          border-radius: 12px;
+
+          gap: 15px;
+          display: none;
+
+          animation: fadeMenu 0.25s ease;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+
+        .nav-links a {
+          padding: 10px;
+          border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+          background: #222;
+        }
+      }
+
+      /* animation */
+      @keyframes fadeMenu {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* HERO */
+      .hero {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        background: url("ChatGPT\ Image\ Jun\ 19\,\ 2026\,\ 11_09_22\ PM.png")
+          center/cover no-repeat;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+      }
+
+      .hero-content {
+        position: relative;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 7vw, 5rem);
+        color: #d4af37;
+        letter-spacing: 4px;
+      }
+
+      /* BUTTON */
+      .btn {
+        padding: 12px 25px;
+        background: #d4af37;
+        color: #000;
+        border-radius: 30px;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 10px;
+      }
+
+      /* NOTE BOX */
+      .note {
+        margin: 60px auto 20px;
+        max-width: 700px;
+        border: 1px solid #d4af37;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        color: #ccc;
+        animation: fadeUp 1s ease;
+      }
+
+      /* FILTER */
+      .filters {
+        text-align: center;
+        margin: 20px 0;
+      }
+
+      .filters button {
+        padding: 10px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 20px;
+        background: #1a1a1a;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .filters button:hover {
+        background: #d4af37;
+        color: #000;
+      }
+
+      /* GRID */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 40px;
+      }
+
+      /* CARD */
+      .card {
+        background: #151515;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: 0.3s;
+        animation: fadeUp 0.8s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+      }
+
+      .card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+
+      .card:hover img {
+        transform: scale(1.08);
+      }
+
+      .card-content {
+        padding: 10px;
+        text-align: center;
+      }
+
+      /* WHATSAPP */
+      .whatsapp {
+        margin-top: 10px;
+        padding: 8px 14px;
+        background: #25d366;
+        border: none;
+        border-radius: 20px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* MODAL ZOOM */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.92);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+
+      .modal img {
+        width: 90%;
+        max-width: 500px;
+        border-radius: 12px;
+        animation: zoom 0.3s ease;
+      }
+
+      /* ANIMATIONS */
+      @keyframes zoom {
+        from {
+          transform: scale(0.6);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        .menu {
+          display: block;
+          color: #fff;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 60px;
+          right: 0;
+          background: #111;
+          flex-direction: column;
+          width: 200px;
+          padding: 15px;
+          display: none;
+        }
+
+        .nav-links.active {
+          display: flex;
+        }
+      }
+
+      /* REAL WORK */
+
+      .real-work {
+        padding: 80px 20px;
+      }
+
+      .real-work h2 {
+        text-align: center;
+        color: #d4af37;
+        margin-bottom: 15px;
+      }
+
+      .real-text {
+        text-align: center;
+        color: #bbb;
+        margin-bottom: 40px;
+      }
+
+      .work-box {
+        margin-bottom: 50px;
+      }
+
+      .work-box h3 {
+        margin-bottom: 20px;
+        color: #d4af37;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.03);
+      }
+
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .video-grid video {
+        width: 100%;
+        border-radius: 12px;
+      }
+
+
+
+      .btn-work{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 28px;
+  border-radius:50px;
+  text-decoration:none;
+  color:#fff;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(212,175,55,.5);
+  backdrop-filter:blur(8px);
+  transition:.3s;
+}
+
+.btn-work:hover{
+  background:#d4af37;
+  color:#000;
+}
+
+
+/* CONTACT */
+
+.contact-section{
+  padding:100px 20px;
+}
+
+.contact-box{
+  max-width:800px;
+  margin:auto;
+  text-align:center;
+  padding:40px 30px;
+
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(212,175,55,.3);
+
+  border-radius:20px;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:
+  0 0 25px rgba(212,175,55,.08);
+}
+
+.contact-box h2{
+  color:#d4af37;
+  margin-bottom:20px;
+  font-size:2rem;
+}
+
+.contact-text{
+  color:#cfcfcf;
+  line-height:1.9;
+  margin-bottom:30px;
+}
+
+.contact-links{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.contact-btn{
+  text-decoration:none;
+  padding:14px 24px;
+  border-radius:50px;
+  transition:.3s;
+  font-weight:600;
+}
+
+.whatsapp{
+  background:#25D366;
+  color:white;
+}
+
+.phone{
+  background:#222;
+  color:white;
+}
+
+.facebook{
+  background:#1877F2;
+  color:white;
+}
+
+.contact-btn:hover{
+  transform:translateY(-5px);
+}
+    </style>
+  </head>
+
+  <body>
+    <!-- NAV -->
+    <nav>
+      <div class="logo">LAZERISTA</div>
+
+      <div class="menu" onclick="toggleMenu(event)">☰</div>
+
+      <div class="nav-links" id="nav">
+        <a href="#home">الرئيسية</a>
+        <a href="#awards">الدروع</a>
+        <a href="#real-work">شغلنا علي الطبيعة</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>LAZERISTA</h1>
+        <p>
+          دروع خشب وأكريلك بتصميمات احترافية وجودة عالية تناسب كل المناسبات
+          والتكريمات.
+        </p>
+<a href="#awards" class="btn">شاهد الدروع</a>
+
+<br><br>
+
+<a href="#real-work" class="btn-work">
+  شوف شغلنا على الطبيعة
+</a>
+      </div>
+    </section>
+
+    <!-- NOTE -->
+    <div class="note">
+      متقلقش لو التصميم مش عاجبك 💛 ابعتلنا أي فكرة أو صورة وإحنا ننفذها لك
+      باحتراف
+    </div>
+
+    <!-- FILTER -->
+    <div class="filters">
+      <button onclick="filter('wood')">خشب</button>
+      <button onclick="filter('acrylic')">أكريلك</button>
+      <button onclick="filter('all')">الكل</button>
+    </div>
+
+    <!-- AWARDS -->
+    <section class="grid" id="awards">
+      <div class="card wood">
+        <img src="./imgWOOd/1.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-001</h3>
+          <button class="whatsapp" onclick="wa('DR-001')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/2.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-002</h3>
+          <button class="whatsapp" onclick="wa('DR-002')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/3.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-003</h3>
+          <button class="whatsapp" onclick="wa('DR-003')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/4.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-004</h3>
+          <button class="whatsapp" onclick="wa('DR-004')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/5.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-005</h3>
+          <button class="whatsapp" onclick="wa('DR-005')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/6.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-006</h3>
+          <button class="whatsapp" onclick="wa('DR-006')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/7.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-007</h3>
+          <button class="whatsapp" onclick="wa('DR-007')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/8.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-008</h3>
+          <button class="whatsapp" onclick="wa('DR-008')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/9.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-009</h3>
+          <button class="whatsapp" onclick="wa('DR-009')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/10.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0010</h3>
+          <button class="whatsapp" onclick="wa('DR-0010')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/11.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0011</h3>
+          <button class="whatsapp" onclick="wa('DR-0011')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/12.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0012</h3>
+          <button class="whatsapp" onclick="wa('DR-0012')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/13.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0013</h3>
+          <button class="whatsapp" onclick="wa('DR-0013')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/14.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0014</h3>
+          <button class="whatsapp" onclick="wa('DR-0014')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/15.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0015</h3>
+          <button class="whatsapp" onclick="wa('DR-0015')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/16.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0016</h3>
+          <button class="whatsapp" onclick="wa('DR-0016')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/17.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0017</h3>
+          <button class="whatsapp" onclick="wa('DR-0017')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/18.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0018</h3>
+          <button class="whatsapp" onclick="wa('DR-0018')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/19.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0019</h3>
+          <button class="whatsapp" onclick="wa('DR-0019')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/20.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0020</h3>
+          <button class="whatsapp" onclick="wa('DR-0020')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/21.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0021</h3>
+          <button class="whatsapp" onclick="wa('DR-0021')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/22.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0022</h3>
+          <button class="whatsapp" onclick="wa('DR-0022')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/23.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0023</h3>
+          <button class="whatsapp" onclick="wa('DR-0023')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/24.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0024</h3>
+          <button class="whatsapp" onclick="wa('DR-0024')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/25.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0025</h3>
+          <button class="whatsapp" onclick="wa('DR-0025')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/26.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0026</h3>
+          <button class="whatsapp" onclick="wa('DR-0026')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/27.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0027</h3>
+          <button class="whatsapp" onclick="wa('DR-0027')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/28.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0028</h3>
+          <button class="whatsapp" onclick="wa('DR-0028')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/29.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0029</h3>
+          <button class="whatsapp" onclick="wa('DR-0029')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/30.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0030</h3>
+          <button class="whatsapp" onclick="wa('DR-0030')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/31.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0031</h3>
+          <button class="whatsapp" onclick="wa('DR-0031')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/32.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0032</h3>
+          <button class="whatsapp" onclick="wa('DR-0032')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/33.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0033</h3>
+          <button class="whatsapp" onclick="wa('DR-0033')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/34.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0034</h3>
+          <button class="whatsapp" onclick="wa('DR-0034')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/35.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0035</h3>
+          <button class="whatsapp" onclick="wa('DR-0035')">واتساب</button>
+        </div>
+      </div>
+      <div class="card wood">
+        <img src="./imgWOOd/36.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR-0036</h3>
+          <button class="whatsapp" onclick="wa('DR-0036')">واتساب</button>
+        </div>
+      </div>
+
+      <div class="card acrylic">
+        <img src="./imgeEclric/1.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -001</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -001')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/2.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -002</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -002')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/3.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -003</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -003')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/4.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -004</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -004')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/5.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -005</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -005')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/6.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -006</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -006')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/7.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -007</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -007')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/8.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -008</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -008')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/9.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -009</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -009')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/10.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0010</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0010')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/11.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0011</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0011')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/12.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0012</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0012')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/13.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0013</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0013')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/14.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0014</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0014')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/15.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0015</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0015')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/16.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0016</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0016')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/17.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0017</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0017')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/18.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0018</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0018')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/19.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0019</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0019')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/20.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0020</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0020')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/21.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0021</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0021')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/22.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0022</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0022')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/23.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0023</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0023')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/24.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0024</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0024')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/25.jpeg" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0025</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0025')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/26.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0026</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0026')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/27.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0027</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0027')">
+            واتساب
+          </button>
+        </div>
+      </div>
+      <div class="card acrylic">
+        <img src="./imgeEclric/28.png" onclick="zoom(this)" />
+        <div class="card-content">
+          <h3>DR اكريلك -0028</h3>
+          <button class="whatsapp" onclick="wa('DR اكريلك -0028')">
+            واتساب
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="real-work" class="real-work">
+      <h2>شغلنا على الطبيعة</h2>
+
+      <p class="real-text">
+        صور وفيديوهات حقيقية من أعمالنا المنفذة على أرض الواقع.
+      </p>
+
+      <!-- الصور -->
+      <div class="work-box">
+        <h3>📸 الصور</h3>
+
+        <div class="gallery">
+          <img src="./imgesNatural/1.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/2.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/3.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/4.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/5.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/6.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/7.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/8.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/9.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/10.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/11.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/12.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/13.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/14.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/15.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/16.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/17.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/18.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/19.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/20.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/21.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/22.jpeg" onclick="zoom(this)" />
+          <img src="./imgesNatural/23.jpeg" onclick="zoom(this)" />
+        </div>
+      </div>
+
+      <!-- الفيديوهات -->
+      <div class="work-box">
+        <h3>🎥 الفيديوهات</h3>
+
+        <div class="video-grid">
+          <video controls>
+            <source src="./vedioes/1.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/2.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/3.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/4.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/5.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/6.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/7.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/8.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/9.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/10.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/11.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/12.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/13.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/14.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/15.mp4" />
+          </video>
+          <video controls>
+            <source src="./vedioes/16.mp4" />
+          </video>
+
+
+    </section>
+
+
+
+    <section id="contact" class="contact-section">
+
+  <div class="contact-box">
+
+    <h2>تواصل معنا</h2>
+
+    <p class="contact-text">
+      يسعدنا الرد على جميع استفساراتكم وتنفيذ أي تصميم خاص بالدروع أو الحفر والقص بالليزر.
+      تواصل معنا الآن وسنساعدك في تنفيذ فكرتك بأفضل جودة ممكنة.
+    </p>
+
+    <div class="contact-links">
+
+      <a href="https://wa.me/201276376634" target="_blank" class="contact-btn whatsapp">
+        📱 واتساب
+      </a>
+
+      <a href="tel:01066998161" class="contact-btn phone">
+        📞 اتصل بنا
+      </a>
+      <a href="tel:01120563525" class="contact-btn phone">
+        📞  رقم اخر اتصل بنا
+      </a>
+
+      <a href="https://www.facebook.com/profile.php?id=61576245808352&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" class="contact-btn facebook">
+        📘 فيسبوك
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal" onclick="this.style.display = 'none'">
+      <img id="modalImg" />
+    </div>
+
+    <script>
+      /* =========================
+   MENU (فتح / قفل)
+========================= */
+
+      function toggleMenu(e) {
+        e.stopPropagation();
+        document.getElementById("nav").classList.toggle("active");
+      }
+
+      function closeMenu() {
+        document.getElementById("nav").classList.remove("active");
+      }
+
+      /* يقفل المينيو لما تدوس في أي مكان */
+      document.addEventListener("click", function (e) {
+        const nav = document.getElementById("nav");
+        const menu = document.querySelector(".menu");
+
+        if (!nav.contains(e.target) && !menu.contains(e.target)) {
+          nav.classList.remove("active");
+        }
+      });
+
+      /* =========================
+   FILTER (فلترة الدروع)
+========================= */
+
+      function filter(type) {
+        let cards = document.querySelectorAll(".card");
+
+        cards.forEach((card) => {
+          if (type === "all") {
+            card.style.display = "block";
+          } else {
+            if (card.classList.contains(type)) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          }
+        });
+      }
+
+      /* =========================
+   ZOOM IMAGE (فتح الصورة)
+========================= */
+
+      function zoom(img) {
+        document.getElementById("modalImg").src = img.src;
+        document.getElementById("modal").style.display = "flex";
+      }
+
+      /* قفل المودال */
+      document.addEventListener("click", function (e) {
+        const modal = document.getElementById("modal");
+
+        if (e.target === modal) {
+          modal.style.display = "none";
+        }
+      });
+
+      /* =========================
+   WHATSAPP BUTTON
+========================= */
+
+      function wa(id) {
+        let phone = "201276376634"; // 👈 غير الرقم هنا
+        let msg = `عايز درع رقم ${id}`;
+
+        let url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank");
+      }
+    </script>
+  </body>
+</html>
